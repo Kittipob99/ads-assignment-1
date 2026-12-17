@@ -1,16 +1,24 @@
 from __future__ import annotations
 
 
-def sum_divisible_in_range(low: int, high: int, k: int) -> int:
-    """Return the sum of all integers x in [low, high] divisible by k (k > 0).
+def sum_divisible_in_range(low, high, k):
+    """Return the sum of all integers x in [low, high] divisible by k."""
 
-    - Return 0 if low > high or if no integer in [low, high] is divisible by k.
-    - Must handle negative, zero, and very large ranges (up to 10^12).
+    if low > high:
+        return 0
 
-    Target Time Complexity: O(1)
-    """
-    # TODO (Commit 3): Implement in O(1) time without looping over the range
-    pass
+    first = -((-low) // k)
+    last = high // k
+
+    n = last - first + 1
+
+    if n <= 0:
+        return 0
+
+    return k * (first + last) * n // 2
+
+
+print(sum_divisible_in_range(1, 10, 3))
 
 
 def find_balance_point(weights: list[int]) -> int:
