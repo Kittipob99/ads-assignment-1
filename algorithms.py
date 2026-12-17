@@ -17,27 +17,32 @@ def sum_divisible_in_range(low, high, k):
 
     return k * (first + last) * n // 2
 
+print("sum_divisible_in_range(1, 10, 3) :",sum_divisible_in_range(1, 10, 3))
 
-print(sum_divisible_in_range(1, 10, 3))
 
 
-def find_balance_point(weights: list[int]) -> int:
-    """Return the smallest index i where the sum of elements to the left of i
-    equals the sum of elements to the right of i.
+def find_balance_point(weights):
+    """Return the smallest index where left sum equals right sum."""
 
-    - The sum of an empty left or right side is 0.
-    - Return -1 if no such index exists (including an empty list).
-    - Elements may be negative, zero, or positive.
+    total = sum(weights)
+    left_sum = 0
 
-    Examples:
-        [1, 7, 3, 6, 5, 6] -> 3  (1+7+3 == 5+6)
-        [5, 3, -3]         -> 0  (0 == 3 + (-3))
-        [1, 2, 3]          -> -1
+    for i in range(len(weights)):
+        right_sum = total - left_sum - weights[i]
 
-    Target Time Complexity: O(n)
-    """
-    # TODO (Commit 4): Implement in O(n) time (avoid nested loops or slicing sum)
-    pass
+        if left_sum == right_sum:
+            return i
+
+        left_sum += weights[i]
+
+    return -1
+
+print("find_balance_point([1, 7, 3, 6, 5, 6]) :",find_balance_point([1, 7, 3, 6, 5, 6]))
+print("find_balance_point([5, 3, -3]) :",find_balance_point([5, 3, -3]))
+print("find_balance_point([0, 0, 0]) :",find_balance_point([0, 0, 0]))
+print("find_balance_point([42]) :",find_balance_point([42]))
+print("find_balance_point([1, 2, 3]) :",find_balance_point([1, 2, 3]))
+print("find_balance_point([]) :",find_balance_point([]))
 
 
 def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
